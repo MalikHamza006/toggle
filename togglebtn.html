@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToggleBtn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black flex items-center justify-center min-h-screen transition-colors duration-500">
+
+    <button id="toggleBtn"
+        class="px-6 py-3 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300">
+        Turn Off Lights
+    </button>
+
+    <script>
+        // Track the state
+        let isLightOn = true;
+
+        // Grab the button
+        const button = document.getElementById("toggleBtn");
+
+        // Add click event
+        button.addEventListener("click", function(){
+            // Toggle dark background and text
+            document.body.classList.toggle("bg-slate-900");
+            document.body.classList.toggle("text-white");
+            document.body.classList.toggle("bg-white");
+            document.body.classList.toggle("text-black");
+
+            // Update the button text based on state
+            if(isLightOn){
+                button.innerText = "Turn On Lights";
+                isLightOn = false;
+            } else {
+                button.innerText = "Turn Off Lights";
+                isLightOn = true;
+            }
+        });
+    </script>
+
+</body>
+</html>
